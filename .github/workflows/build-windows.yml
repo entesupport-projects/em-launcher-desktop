@@ -1,0 +1,33 @@
+name: Build Em Launcher Windows
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install Pake CLI
+        run: npm install -g pake-cli
+
+      - name: Build Windows Installer
+        run: pake https://emlauncher.vercel.app --name "EmLauncher" --icon icon.ico --width 1280 --height 800
+
+      - name: Upload Windows Installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: Em-Launcher-Windows-Installer
+          path: |
+            *.msi
+            *.exe
